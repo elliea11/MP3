@@ -7,8 +7,9 @@ users = [
 ]
 
 for user in users: 
-    try:
-        if user["role"] == "admin":
-            print(user["name"])
-    except KeyError:
-        continue
+    if user.get("role") == "admin":
+        print(user["name"])
+
+def say_hello():
+    print("Hello!")
+say_hello()
