@@ -1,33 +1,37 @@
-import tkinter as tk
+import pygame
+from PIL import Image
 
-window = tk.Tk()
-window.geometry("300x200")
+playlist = [
+    {
+        "title": "Song 1",
+        "artist": "Artist 1",
+        "file": "music/song1.mp3",
+        "art": "album_art/cover1.jpg"
+    },
+    {
+        "title": "Song 2",
+        "artist": "Artist 2",
+        "file": "music/song2.mp3",
+        "art": "album_art/cover2.jpg"
+    },
+    {
+        "title": "Song 3",
+        "artist": "Artist 3",
+        "file": "music/song3.mp3",
+        "art": "album_art/cover3.jpg"
+    }
+]
 
-tk.Label(window, text="Top", bg="lightblue").pack(fill="x")
-tk.Label(window, text="Middle", bg="lightgreen").pack(fill="both", expand=True)
-tk.Label(window, text="Bottom", bg="lightpink").pack(fill="x")
 
-window.mainloop()
+pygame.init()
+pygame.mixer.init()
 
-button_row = tk.Frame(window)
-button_row.pack(pady=10)
 
-tk.Button(button_row, text="OK").pack(side="left", padx=5)
-tk.Button(button_row, text="Cancel").pack(side="left", padx=5)
+current_song = 0
 
-import tkinter as tk
 
-window = tk.Tk()
-window.title("Sign Up")
+pygame.mixer.music.load(playlist[current_song]["file"])
+pygame.mixer.music.play()
 
-tk.Label(window, text="Name:").grid(row=0, column=0, sticky="e", padx=5, pady=5)
-name_entry = tk.Entry(window)
-name_entry.grid(row=0, column=1, padx=5, pady=5)
-
-tk.Label(window, text="Email:").grid(row=1, column=0, sticky="e", padx=5, pady=5)
-email_entry = tk.Entry(window)
-email_entry.grid(row=1, column=1, padx=5, pady=5)
-
-tk.Button(window, text="Submit").grid(row=2, column=0, columnspan=2, pady=10)
-
-window.mainloop()
+print("Now playing:", playlist[current_song]["title"])
+print("Artist:", playlist[current_song]["artist"])
