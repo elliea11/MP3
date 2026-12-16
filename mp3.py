@@ -1,3 +1,7 @@
+import tkinter as tk
+
+window = tk.Tk()
+
 import pygame
 from PIL import Image
 
@@ -29,9 +33,9 @@ pygame.mixer.init()
 
 current_song = 0
 
-
-pygame.mixer.music.load(playlist[current_song]["file"])
-pygame.mixer.music.play()
+def play():
+    pygame.mixer.music.load(playlist[current_song]["file"])
+    pygame.mixer.music.play()
 
 print("Now playing:", playlist[current_song]["title"])
 print("Artist:", playlist[current_song]["artist"])
@@ -46,6 +50,7 @@ label = tk.Label(
 )
 label.pack(pady=10)
 
+play()
 
 
 
